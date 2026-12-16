@@ -1580,7 +1580,7 @@ function afterLoad() {
   try { STAMPS = (await DB.get('kv', 'stamps')) || {}; } catch {}
   if (MODE === 'own') {
     for (const k of KEYS) { try { const v = await DB.get('kv', k); if (v !== undefined && v !== null) { S[k] = k === 'budget' ? {...S.budget, ...v} : v; if (SYNC.includes(k) && !STAMPS[k]) STAMPS[k] = 1; } } catch {} }
-    try { const dv = await DB.get('kv', 'daysV'); if (!S.carnet || S.carnet.ref) { if (dv && dv < 4) { S.days = seedDays(); tagPriv(); save('days'); } else if ((dv || 1) < DAYS_V) { mergeDays(dv || 1); await saveNow('days'); } } await DB.put('kv', 'daysV', DAYS_V); } catch {}
+    try { const dv = await DB.get('kv', 'daysV'); if (!S.carnet || S.carnet.ref) { if (dv && dv < 5) { S.days = seedDays(); tagPriv(); save('days'); } else if ((dv || 1) < DAYS_V) { mergeDays(dv || 1); await saveNow('days'); } } await DB.put('kv', 'daysV', DAYS_V); } catch {}
   } else {
     for (const k of LOCAL_KEYS) { try { const v = await DB.get('kv', k); if (v !== undefined && v !== null) S[k] = v; } catch {} }
     try { MINE = (await DB.get('kv', 'carnet')) || null; } catch {}
