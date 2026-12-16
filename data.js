@@ -26,52 +26,303 @@ const TRIP = {
   bookings:[{"k": "Vol aller", "v": "Hanoï → Shenzhen, arrivée ven. 18/12 à 03:50", "s": "ok", "n": "Cabine 7 kg. Non remboursable, non modifiable. Compagnie, numéro et terminal : à compléter depuis ton billet."}, {"k": "Vol retour", "v": "Shenzhen → Hanoï, lun. 21/12 à 04:00", "s": "ok", "n": "Arriver au comptoir international (T3, niveau 4) très tôt. Heure d’ouverture de l’enregistrement : à vérifier auprès de la compagnie."}]
 };
 
-const DAYS_V = 3;
+const DAYS_V = 4;
 // Étapes retirées lors d’une mise à jour (si l’utilisateur ne les a pas renommées)
 const DAYS_DROP = {3: ['Métro vers Hongshan', 'Dépôt éventuel du sac à l’auberge']};
 const DAYS = [
- {d:'2026-12-18', t:'Vendredi 18', h:'Arrivée et premier contact', items:[
-  {at:'03:50', k:'Atterrissage à Shenzhen Bao’an (T3)', n:'Immigration au niveau 1 du T3.'},
-  {at:'04:15', k:'Immigration, sortie', n:'Bagage cabine uniquement : pas d’attente au tapis.'},
-  {at:'04:30', k:'Attente du premier métro', n:'Zone de repos gratuite ouverte jusqu’à 06:00, GTC niveau 1, à côté du point VTC zone B.'},
-  {at:'05:20', k:'Station Airport (机场), ligne 11', v:3, n:'Sous le GTC, sorties B ou C. Direction Hongling South (红岭南). Voiture standard, pas « Business ».'},
-  {at:'05:36', k:'Premier métro L11 vers Houhai (后海)', v:3, n:'Horaire de semaine : 05:36 à Airport, 05:58 à Houhai.'},
-  {at:'06:00', k:'Marche vers le Sunrise Theater (日出剧场)', v:3, n:'≈ 2,3 km à vol d’oiseau, ≈ 40 min (estimé). Suivre la carte de l’app, hors ligne.'},
-  {at:'06:58', k:'Lever du soleil sur la baie de Shenzhen', v:3, n:'Aube 06:33, lever 06:58 (calcul astronomique). Gratuit. Hong Kong en face.'},
-  {at:'07:20', k:'Oiseaux migrateurs sur la vasière', v:3, n:'Spatules à face noire possibles. Meilleur ±1 h autour de la marée basse.'},
-  {at:'08:00', k:'Temps personnel', pv:'perso', pid:'sz-pe-1', v:3},
-  {at:'10:00', k:'UpperHills : robots humanoïdes EngineAI', v:2, n:'深业上城, 5001 Huanggang Rd. L4 → Children’s Palace, L3 → Lianhuacun (sortie C), ≈ 700 m à pied. Entrée libre.'},
-  {at:'11:30', k:'Passerelle vers Lianhuashan, déjeuner livré par drone', v:2, n:'Commande Meituan, mot-clé 无人机, retrait au casier de la zone camping. Vue sur Futian depuis le sommet, gratuit.'},
-  {at:'14:00', k:'Prospection', pv:'prospect', pid:'sz-pr-2'},
-  {at:'18:00', k:'Huaqiangbei de nuit', n:'Écrans LED de la rue piétonne. Retour : ligne 2 → Civic Center, ligne 4 → Hongshan.'},
-  {at:'19:45', k:'Option : spectacle de lumière du CBD (20:00)', v:3, n:'Sur le trajet du retour, arrêt Civic Center. Place du Civic Center : réservation. Sommet de Lianhuashan : sans réservation, ≈ 20 min de montée. Sinon samedi.'}]},
- {d:'2026-12-19', t:'Samedi 19', h:'Journée Huaqiangbei', items:[
-  {at:'05:45', k:'Temps personnel', pv:'perso', pid:'sz-pe-3', v:3},
-  {at:'06:14', k:'Premier métro L4 Hongshan → Children’s Palace', v:3, n:'Arrivée 06:30. Horaire de semaine : celui du samedi est à vérifier. Sortie F1, ≈ 400 m jusqu’au parc, ouvert dès 06:00.'},
-  {at:'06:35', k:'Montée au sommet de Lianhuashan', v:3, n:'≈ 20 min à pied. Statue de Deng Xiaoping, vue sur le CBD de Futian.'},
-  {at:'06:58', k:'Lever du soleil sur Futian', v:3, n:'Aube 06:33, lever 06:58 (calcul astronomique). Gratuit.'},
-  {at:'07:30', k:'Kite Square, puis petit-déjeuner', v:3, n:'Descente par 风筝广场. Ensuite L3 Children’s Palace → Huaxin (Huaqiangbei).'},
-  {at:'09:30', k:'Prospection', pv:'prospect', pid:'sz-pr-4'},
-  {at:'11:30', k:'Prospection', pv:'prospect', pid:'sz-pr-5'},
-  {at:'13:00', k:'Déjeuner économique', n:'Nouilles halal 兰州拉面 : demander 有猪肉吗？'},
-  {at:'14:00', k:'Prospection', pv:'prospect', pid:'sz-pr-6'},
-  {at:'16:00', k:'Prospection', pv:'prospect', pid:'sz-pr-7'},
-  {at:'18:00', k:'Prospection', pv:'prospect', pid:'sz-pr-8'},
-  {at:'18:45', k:'Temps personnel', pv:'perso', pid:'sz-pe-9', v:2},
-  {at:'20:00', k:'Spectacle de lumière du CBD de Futian', v:3, n:'19:00, 20:00 ou 21:00, ≈ 15 min, gratuit. Depuis Huaqiangbei : L2 → Civic Center (2 stations). Place : réservation ; sommet de Lianhuashan : sans réservation.'}]},
- {d:'2026-12-20', t:'Dimanche 20', h:'Check-out, ville, aéroport', items:[
-  {at:'10:00', k:'Temps personnel', pv:'perso', pid:'sz-pe-10'},
-  {at:'11:00', k:'Prospection', pv:'prospect', pid:'sz-pr-11'},
-  {at:'14:00', k:'Futian CBD et Civic Center', n:'Architecture, gratuit.'},
-  {at:'16:30', k:'Shenzhen Bay Park au coucher du soleil', n:'Gratuit. Vue sur Hong Kong.'},
-  {at:'17:30', k:'Talent Park : drones de livraison en file d’attente', v:2, n:'人才公园, place 潮汐广场. Commander une boisson par drone si le service du soir fonctionne.'},
-  {at:'19:00', k:'Dîner économique', n:''},
-  {at:'20:00', k:'Spectacle d’eau de Happy Harbour', v:3, n:'Sur la route de l’aéroport : L11 → Bao’an (宝安), ≈ 1,1 km à pied. 20:00 et 21:00, ≈ 15 min, gratuit. Relâche le lundi.'},
-  {at:'21:00', k:'Métro vers l’aéroport', n:'Ligne 11 jusqu’à Airport (T3). Ne pas dépendre du dernier train.'},
-  {at:'22:00', k:'Zone de repos gratuite (si accès confirmé)', n:'GTC niveau 1, à côté du point VTC zone B. 22:00–06:00.'}]},
- {d:'2026-12-21', t:'Lundi 21', h:'Retour à Hanoï', items:[
-  {at:'01:00', k:'Monter au niveau 4 du T3, enregistrement international', n:'Horaire d’ouverture du comptoir : à vérifier.'},
-  {at:'04:00', k:'Vol retour vers Hanoï', n:''}]}
+ {
+  "d": "2026-12-18",
+  "t": "Vendredi 18",
+  "h": "Arrivée, lever de soleil, Huaqiangbei",
+  "last": "Dernier métro L4 vers Hongshan (红山) : ≈ 23:06 à Civic Center (市民中心), ≈ 23:07 à Children’s Palace (少年宫), horaire de semaine. Quitte Huaqiangbei avant 22:30.",
+  "items": [
+   {
+    "at": "03:50",
+    "k": "Atterrissage à Shenzhen Bao’an (T3)",
+    "n": "Immigration au niveau 1 du T3."
+   },
+   {
+    "at": "04:15",
+    "k": "Immigration, sortie",
+    "n": "Bagage cabine uniquement : pas d’attente au tapis."
+   },
+   {
+    "at": "04:30",
+    "k": "Attente du premier métro",
+    "n": "Zone de repos gratuite ouverte jusqu’à 06:00, GTC niveau 1, à côté du point VTC zone B."
+   },
+   {
+    "at": "05:20",
+    "k": "Station Airport (机场), ligne 11",
+    "n": "Sous le GTC, sorties B ou C. Direction Hongling South (红岭南). Voiture standard, pas « Business ».",
+    "tr": "quelques minutes à pied (sous le GTC)",
+    "v": 3
+   },
+   {
+    "at": "05:36",
+    "k": "Premier métro L11 vers Houhai (后海)",
+    "n": "Horaire de semaine : 05:36 à Airport, 05:58 à Houhai.",
+    "tr": "≈ 22 min · L11, 7 stations",
+    "v": 3
+   },
+   {
+    "at": "06:00",
+    "k": "Marche vers le Sunrise Theater (日出剧场)",
+    "n": "Suivre la carte de l’app, hors ligne.",
+    "tr": "≈ 40 min à pied (2,3 km, estimé)",
+    "v": 3
+   },
+   {
+    "at": "06:58",
+    "k": "Lever du soleil sur la baie de Shenzhen",
+    "n": "Aube 06:33, lever 06:58 (calcul astronomique). Gratuit. Hong Kong en face.",
+    "v": 3
+   },
+   {
+    "at": "07:20",
+    "k": "Oiseaux migrateurs sur la vasière",
+    "n": "Spatules à face noire possibles. Meilleur ±1 h autour de la marée basse.",
+    "tr": "sur place",
+    "v": 3
+   },
+   {
+    "at": "08:00",
+    "k": "Pause au chaud : 24 h Book Bar du Central Book City",
+    "n": "深圳书城中心城 24小时书吧, 2e étage, hall central côté ouest. Ouvert 24 h/24 : sièges au calme, prendre une boisson.",
+    "tr": "≈ 45 min · à pied jusqu’à Houhai, puis L2 → Civic Center (市民中心)",
+    "v": 4
+   },
+   {
+    "at": "10:00",
+    "k": "UpperHills : robots humanoïdes EngineAI",
+    "n": "深业上城, 5001 Huanggang Rd. Entrée libre.",
+    "tr": "≈ 15 min · L3 Children’s Palace → Lianhuacun (莲花村, sortie C), puis ≈ 700 m à pied",
+    "v": 2
+   },
+   {
+    "at": "11:30",
+    "k": "Passerelle vers Lianhuashan",
+    "n": "Vue sur Futian depuis le sommet, gratuit. Option si tu as faim ici : déjeuner livré par drone (Meituan, mot-clé 无人机, retrait au casier de la zone camping).",
+    "tr": "≈ 10 min à pied (passerelle)",
+    "v": 2
+   },
+   {
+    "at": "13:30",
+    "k": "Temps personnel",
+    "tr": "≈ 30 min · L4 Lianhuabei ou Children’s Palace → Hongshan (红山)",
+    "pv": "perso",
+    "pid": "sz-pe-11",
+    "v": 4
+   },
+   {
+    "at": "16:30",
+    "k": "Prospection",
+    "tr": "≈ 40 min · L4 → Civic Center, L2 → Huaqiangbei (华强北)",
+    "pv": "prospect",
+    "pid": "sz-pr-2"
+   },
+   {
+    "at": "18:00",
+    "k": "Huaqiangbei de nuit",
+    "n": "Écrans LED de la rue piétonne.",
+    "tr": "sur place"
+   },
+   {
+    "at": "19:30",
+    "k": "Option : Bibliothèque Nord de Shenzhen (深圳图书馆北馆)",
+    "n": "Bibliothèque futuriste : robots de tri, réserve automatisée de 21 m de haut, mur de livres sur 6 étages. Gratuite, sans réservation. Tout le bâtiment ouvert jusqu’à 21:00 (mardi–dimanche), rez-de-chaussée 07:00–23:00. À ≈ 300 m de la station Hongshan.",
+    "tr": "≈ 40 min · L2 → Civic Center, L4 → Hongshan (红山)",
+    "v": 4
+   }
+  ]
+ },
+ {
+  "d": "2026-12-19",
+  "t": "Samedi 19",
+  "h": "Journée Huaqiangbei",
+  "last": "Dernier métro L4 vers Hongshan (红山) : ≈ 23:06 à Civic Center (市民中心), ≈ 23:07 à Children’s Palace (少年宫), horaire de semaine. Quitte Huaqiangbei avant 22:30.",
+  "items": [
+   {
+    "at": "05:45",
+    "k": "Temps personnel",
+    "pv": "perso",
+    "pid": "sz-pe-3",
+    "v": 3
+   },
+   {
+    "at": "06:14",
+    "k": "Premier métro L4 Hongshan → Children’s Palace",
+    "n": "Arrivée 06:30. Horaire de semaine : celui du samedi est à vérifier. Sortie F1, ≈ 400 m jusqu’au parc, ouvert dès 06:00.",
+    "tr": "≈ 3 min à pied jusqu’à la station",
+    "v": 3
+   },
+   {
+    "at": "06:35",
+    "k": "Montée au sommet de Lianhuashan",
+    "n": "Statue de Deng Xiaoping, vue sur le CBD de Futian.",
+    "tr": "≈ 20 min à pied",
+    "v": 3
+   },
+   {
+    "at": "06:58",
+    "k": "Lever du soleil sur Futian",
+    "n": "Aube 06:33, lever 06:58 (calcul astronomique). Gratuit.",
+    "v": 3
+   },
+   {
+    "at": "07:30",
+    "k": "Kite Square (风筝广场)",
+    "n": "Descente par la place des cerfs-volants.",
+    "tr": "≈ 10 min à pied",
+    "v": 4
+   },
+   {
+    "at": "09:30",
+    "k": "Prospection",
+    "tr": "≈ 15 min · L3 Children’s Palace → Huaxin (华新)",
+    "pv": "prospect",
+    "pid": "sz-pr-4"
+   },
+   {
+    "at": "11:30",
+    "k": "Prospection",
+    "tr": "≈ 5 min à pied (passerelle)",
+    "pv": "prospect",
+    "pid": "sz-pr-5"
+   },
+   {
+    "at": "14:00",
+    "k": "Prospection",
+    "tr": "≈ 5 min à pied",
+    "pv": "prospect",
+    "pid": "sz-pr-6"
+   },
+   {
+    "at": "16:00",
+    "k": "Prospection",
+    "tr": "≈ 5 min à pied",
+    "pv": "prospect",
+    "pid": "sz-pr-7"
+   },
+   {
+    "at": "18:00",
+    "k": "Prospection",
+    "tr": "sur place",
+    "pv": "prospect",
+    "pid": "sz-pr-8"
+   },
+   {
+    "at": "18:45",
+    "k": "Temps personnel",
+    "tr": "≈ 10 min à pied",
+    "pv": "perso",
+    "pid": "sz-pe-9",
+    "v": 2
+   },
+   {
+    "at": "20:00",
+    "k": "Spectacle de lumière du CBD de Futian",
+    "n": "19:00, 20:00 ou 21:00, ≈ 15 min, gratuit. Place du Civic Center : réservation ; sommet de Lianhuashan : sans réservation.",
+    "tr": "≈ 15 min · L2 Huaqiangbei → Civic Center (2 stations)",
+    "v": 3
+   },
+   {
+    "at": "21:00",
+    "k": "Retour vers Hongshan",
+    "n": "Si tu veux souffler avant de dormir : rez-de-chaussée de la Bibliothèque Nord ouvert jusqu’à 23:00, à ≈ 300 m de la station.",
+    "tr": "≈ 30 min · L4 Civic Center → Hongshan (红山)",
+    "v": 4
+   }
+  ]
+ },
+ {
+  "d": "2026-12-20",
+  "t": "Dimanche 20",
+  "h": "Sac au dos : Huaqiangbei, baie, aéroport",
+  "last": "Dernier métro L11 vers l’aéroport : ≈ 23:42 à Houhai (后海), ≈ 23:48 à Qianhaiwan (前海湾), arrivée à Airport vers minuit (horaire de semaine). Le dimanche, vérifie dans l’appli 深圳地铁.",
+  "items": [
+   {
+    "at": "10:00",
+    "k": "Temps personnel",
+    "pv": "perso",
+    "pid": "sz-pe-10"
+   },
+   {
+    "at": "11:00",
+    "k": "Prospection",
+    "tr": "≈ 40 min · L4 → Civic Center, L2 → Huaqiangbei (华强北)",
+    "pv": "prospect",
+    "pid": "sz-pr-11"
+   },
+   {
+    "at": "14:00",
+    "k": "Futian CBD et Civic Center",
+    "n": "Architecture, gratuit.",
+    "tr": "≈ 15 min · L2 Huaqiangbei → Civic Center"
+   },
+   {
+    "at": "15:00",
+    "k": "Pause assise : Bibliothèque de Shenzhen (深圳图书馆)",
+    "n": "Gratuite, mardi–dimanche 09:00–21:00, à côté du Civic Center. Sinon le 24 h Book Bar du Central Book City, juste à côté.",
+    "tr": "≈ 5 min à pied",
+    "v": 4
+   },
+   {
+    "at": "16:30",
+    "k": "Shenzhen Bay Park au coucher du soleil",
+    "n": "Gratuit. Vue sur Hong Kong.",
+    "tr": "≈ 30 min · L2 Civic Center → Houhai (后海), puis à pied"
+   },
+   {
+    "at": "17:30",
+    "k": "Talent Park : drones de livraison en file d’attente",
+    "n": "人才公园, place 潮汐广场. Option : commander une boisson par drone si le service du soir fonctionne.",
+    "tr": "≈ 15 min à pied",
+    "v": 2
+   },
+   {
+    "at": "19:00",
+    "k": "Zhongshuge (钟书阁), librairie en spirale",
+    "n": "Escaliers-bibliothèques en spirale et plafond miroir, l’adresse photo du moment. 10:00–22:00. Dans OH Bay (欢乐港湾), L5 Linhai (临海), sortie B2.",
+    "tr": "≈ 35 min · L11 Houhai → Qianhaiwan (前海湾), L5 → Linhai (临海)",
+    "v": 4
+   },
+   {
+    "at": "20:00",
+    "k": "Spectacle d’eau de Happy Harbour",
+    "n": "Même lieu (欢乐港湾). 20:00 et 21:00, ≈ 15 min, gratuit. Relâche le lundi.",
+    "tr": "≈ 5 min à pied",
+    "v": 3
+   },
+   {
+    "at": "21:00",
+    "k": "Métro vers l’aéroport",
+    "n": "L5 Linhai → Qianhaiwan, puis L11 → Airport (机场). Ne pas dépendre du dernier train.",
+    "tr": "≈ 30 min · L5 puis L11"
+   },
+   {
+    "at": "22:00",
+    "k": "Zone de repos gratuite (si accès confirmé)",
+    "n": "GTC niveau 1, à côté du point VTC zone B. 22:00–06:00."
+   }
+  ]
+ },
+ {
+  "d": "2026-12-21",
+  "t": "Lundi 21",
+  "h": "Retour à Hanoï",
+  "items": [
+   {
+    "at": "01:00",
+    "k": "Monter au niveau 4 du T3, enregistrement international",
+    "n": "Horaire d’ouverture du comptoir : à vérifier."
+   },
+   {
+    "at": "04:00",
+    "k": "Vol retour vers Hanoï"
+   }
+  ]
+ }
 ];
 
 const PLACES = [
@@ -331,3 +582,6 @@ const CHINA_PTS = [
  {k:'Tech', t:'La capitale du matériel', d:'Shenzhen fabrique l’électronique du monde : drones, robots, composants à Huaqiangbei.'},
  {k:'Mer', t:'Baie et levers de soleil', d:'Un parc continu longe la baie de Shenzhen, face à Hong Kong : levers de soleil sur la mer.'}
 ];
+
+// Pauses : où s’asseoir, souffler, recharger (gratuit ou presque)
+const PAUSES = [{"id": "bookbar", "n": "24 h Book Bar, Central Book City", "zh": "深圳书城中心城 24小时书吧", "ll": [22.5493, 114.05447], "h": "24 h/24", "d": "2e étage, hall central côté ouest. Sièges au calme ; prendre une boisson.", "m": "L3/L4 Children’s Palace (少年宫)", "c": "Gratuit"}, {"id": "lib", "n": "Bibliothèque de Shenzhen", "zh": "深圳图书馆", "ll": [22.5486, 114.05205], "h": "Mardi–dimanche 09:00–21:00", "d": "Grandes salles de lecture, à côté du Civic Center.", "m": "L2/L4 Civic Center (市民中心)", "c": "Gratuit"}, {"id": "libnorth", "n": "Bibliothèque Nord de Shenzhen", "zh": "深圳图书馆北馆", "ll": [22.62709, 114.01758], "h": "Tout le bâtiment : mardi–dimanche 09:00–21:00 · rez-de-chaussée : 07:00–23:00", "d": "Bibliothèque futuriste : robots de tri, réserve automatisée de 21 m, mur de livres sur 6 étages.", "m": "L4/L6 Hongshan (红山), ≈ 300 m", "c": "Gratuit, sans réservation"}, {"id": "6979", "n": "Hongshan 6979", "zh": "红山6979", "ll": [22.62476, 114.02019], "h": "Espaces ouverts 24 h/24", "d": "Rue commerçante à ciel ouvert, bancs et cafés, à côté de la station.", "m": "L4/L6 Hongshan (红山), sortie D", "c": "Gratuit"}, {"id": "yuxin", "n": "Yuxin Bookstore (Möbius)", "zh": "愈欣书店 · 龙华印象汇", "ll": [22.608, 114.04267], "h": "10:00–22:00", "d": "Librairie aux miroirs : anneau de Möbius, tunnel de livres, sol miroir. 3e étage du mall Longhua Inreach.", "m": "L4 Baishilong (白石龙)", "c": "Gratuit"}, {"id": "zsg", "n": "Zhongshuge, OH Bay", "zh": "钟书阁 · 欢乐港湾", "ll": [22.54631, 113.88101], "h": "10:00–22:00", "d": "Escaliers-bibliothèques en spirale et plafond miroir. Position approximative dans OH Bay.", "m": "L5 Linhai (临海), sortie B2", "c": "Gratuit", "ap": true}, {"id": "lianhua", "n": "Parc Lianhuashan", "zh": "莲花山公园", "ll": [22.55663, 114.05324], "h": "Ouvert dès 06:00", "d": "Pelouses et bancs à l’ombre, vue sur Futian.", "m": "L3/L4 Children’s Palace (少年宫)", "c": "Gratuit"}];

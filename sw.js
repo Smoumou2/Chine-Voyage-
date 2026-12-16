@@ -1,7 +1,7 @@
 /* Service worker : cache d'abord (rapide sur réseau faible, économe en batterie).
    Mise à jour en arrière-plan au plus une fois toutes les 6 heures. API externes : réseau direct, sauf Leaflet et le SDK Firebase (cache). Firestore et l'authentification passent toujours par le réseau. */
-const CACHE = 'szcc-v8';
-const ASSETS = ['./', 'index.html', 'app.js', 'data.js', 'map.json', 'manifest.webmanifest', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];
+const CACHE = 'szcc-v9';
+const ASSETS = ['./', 'index.html', 'app.js', 'data.js', 'map.json', 'manifest.webmanifest', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/mynita.png'];
 // Bibliothèque de carte (cdnjs) : mise en cache à l’installation, sans bloquer l’installation si le réseau échoue
 const CDN = ['https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js', 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css',
   // Firebase (comptes et synchronisation) : version figée, vérifiée par SRI dans app.js
